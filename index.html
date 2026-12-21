@@ -1272,7 +1272,7 @@ Object.assign(HX,{cT:['Cocina del mundo por países','World cuisine by country']
 function ctrStats(){var o={};R.forEach(function(r){var c=RO[r.id];if(!c)return;var x=o[c]||(o[c]={v:0,t:0,m:0,n:0});x[typ(r)]++;x.n++});return o}
 function ctrBar(attr,cur,key){var o=ctrStats(),ks=Object.keys(o).sort(function(a,b){return o[b].n-o[a].n||rn(a).localeCompare(rn(b),loc())});if(!ks.length)return '';
 var ic={v:'🌱',t:'🥚',m:'🍖'};
-var h='<details data-dop="'+key+'"'+(DOP[key]===false?'':' open')+'><summary>🌍 '+hy('cT')+'</summary><p class="note">'+hy('cH')+'</p><div class="chips ctr"><button '+attr+'="" class="'+(!cur?'on':'')+'" aria-pressed="'+!cur+'">'+hy('cAll')+' <strong>'+R.length+'</strong></button>';
+var h='<details data-dop="'+key+'"'+(DOP[key]===true?' open':'')+'><summary>🌍 '+hy('cT')+'</summary><p class="note">'+hy('cH')+'</p><div class="chips ctr"><button '+attr+'="" class="'+(!cur?'on':'')+'" aria-pressed="'+!cur+'">'+hy('cAll')+' <strong>'+R.length+'</strong></button>';
 h+=ks.map(function(c){var x=o[c],on=cur==c;return '<button '+attr+'="'+c+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'"><span><span aria-hidden="true">'+flag(c)+'</span> '+esc(rn(c))+' <strong>'+x.n+'</strong></span><small>'+['v','t','m'].filter(function(q){return x[q]}).map(function(q){return '<span title="'+TYL[q]+'">'+ic[q]+' '+x[q]+'</span>'}).join(' ')+'</small></button>'}).join('');
 return h+'</div></details>'}
 
